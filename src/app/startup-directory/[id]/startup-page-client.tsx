@@ -12,6 +12,7 @@ interface StartupPageClientProps {
 }
 
 const seasonByBatch: Record<string, string> = {
+  F26: "Fall 2026",
   S26: "Spring 2026",
   F25: "Fall 2025",
   S25: "Spring 2025",
@@ -158,59 +159,55 @@ export function StartupPageClient({ startup }: StartupPageClientProps) {
           </aside>
         </section>
 
-        <section className="max-w-3xl">
+        <section>
           <h2 className="mb-6 font-sans font-normal text-sm tracking-[0.2em] text-white/40 uppercase">
             Founders
           </h2>
-          <div className="space-y-5">
+          <div className="grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4">
             {startup.founders.map((founder) => (
               <article
                 key={founder.name}
-                className="border border-white/10 p-5 md:p-6"
+                className="flex flex-col border border-white/10 p-3 md:p-4"
               >
-                <div className="flex items-start gap-5">
-                  <div className="h-28 w-28 shrink-0 overflow-hidden bg-white/5">
-                    <img
-                      src={founder.image}
-                      alt={founder.name}
-                      className="h-full w-full object-cover"
-                    />
+                <div className="aspect-square w-full overflow-hidden bg-white/5">
+                  <img
+                    src={founder.image}
+                    alt={founder.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="mt-4 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-sans text-base font-medium text-white md:text-lg">
+                      {founder.name}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-white/50">{founder.role}</p>
                   </div>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="font-sans text-xl font-medium text-white">
-                        {founder.name}
-                      </h3>
-
-                      <div className="flex items-center gap-2 text-white/80">
-                        {founder.linkedin && (
-                          <Link
-                            href={founder.linkedin}
-                            target="_blank"
-                            className="hover:text-white"
-                          >
-                            <Linkedin className="h-5 w-5" />
-                            <span className="sr-only">LinkedIn profile</span>
-                          </Link>
-                        )}
-                        {founder.twitter && (
-                          <Link href={founder.twitter} target="_blank" className="hover:text-white">
-                            <svg
-                              viewBox="0 0 24 24"
-                              aria-hidden="true"
-                              className="h-5 w-5 fill-current"
-                            >
-                              <path d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.504h-7.406l-5.8-7.584-6.64 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932Zm-1.292 19.49h2.039L6.486 3.24H4.298l13.31 17.404Z" />
-                            </svg>
-                            <span className="sr-only">X profile</span>
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="mt-1 text-lg text-white/50">{founder.role}</p>
-                    <p className="mt-4 max-w-5xl text-base text-white/80">{founder.bio}</p>
+                  <div className="flex shrink-0 items-center gap-2 pt-1 text-white/60">
+                    {founder.linkedin && (
+                      <Link
+                        href={founder.linkedin}
+                        target="_blank"
+                        className="hover:text-white"
+                      >
+                        <Linkedin className="h-4 w-4" />
+                        <span className="sr-only">LinkedIn profile</span>
+                      </Link>
+                    )}
+                    {founder.twitter && (
+                      <Link href={founder.twitter} target="_blank" className="hover:text-white">
+                        <svg
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                          className="h-4 w-4 fill-current"
+                        >
+                          <path d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.504h-7.406l-5.8-7.584-6.64 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932Zm-1.292 19.49h2.039L6.486 3.24H4.298l13.31 17.404Z" />
+                        </svg>
+                        <span className="sr-only">X profile</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
