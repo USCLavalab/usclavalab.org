@@ -9,19 +9,20 @@ interface DirectoryFiltersProps {
 
 const batches = ["F26", "S26", "F25", "S25", "F24", "S24", "F23", "S23", "F22"];
 const industries = [
-  "AI/ML",
-  "CleanTech",
-  "EdTech",
-  "Fintech",
-  "Healthcare",
-  "Real Estate",
+  "AI / ML",
   "Consumer",
-  "Hardware",
-  "Logistics",
+  "Healthcare",
+  "EdTech",
+  "FinTech",
+  "Productivity",
   "Commerce",
-  "Automotive",
+  "Hardware",
+  "Agritech",
   "Aerospace",
-  "Construction"
+  "Automotive",
+  "Construction",
+  "Entertainment",
+  "Media",
 ];
 
 function formatBatch(batch: string) {

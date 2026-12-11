@@ -97,7 +97,9 @@ export default function StartupDirectoryPage() {
 
       if (
         selectedIndustries.length > 0 &&
-        !selectedIndustries.includes(startup.industry)
+        !startup.industries.some((industry) =>
+          selectedIndustries.includes(industry),
+        )
       ) {
         return false;
       }
@@ -110,9 +112,9 @@ export default function StartupDirectoryPage() {
       const matchesDescription = startup.description
         .toLowerCase()
         .includes(normalizedQuery);
-      const matchesIndustry = startup.industry
-        .toLowerCase()
-        .includes(normalizedQuery);
+      const matchesIndustry = startup.industries.some((industry) =>
+        industry.toLowerCase().includes(normalizedQuery),
+      );
       const matchesTags = startup.tags.some((tag) =>
         tag.toLowerCase().includes(normalizedQuery),
       );

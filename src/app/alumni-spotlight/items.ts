@@ -3,7 +3,6 @@ import { StaticImageData } from "next/image";
 import logo_altro from "./img/altro.png";
 import logo_deeptune from "./img/deeptune.png";
 import logo_forgepoint from "./img/forgepoint.png";
-import logo_hatchet from "./img/hatchet.png";
 import logo_lemma from "./img/lemma.png";
 import logo_paperinstruments from "./img/paperinstruments.png";
 import logo_sift from "./img/sift.png";

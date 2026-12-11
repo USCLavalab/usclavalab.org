@@ -73,7 +73,12 @@ export function StartupPageClient({ startup }: StartupPageClientProps) {
               <p className="mt-3 max-w-3xl text-base text-white/65 md:text-lg">{startup.description}</p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white/55 md:text-base">
-                <span>{startup.industry}</span>
+                {startup.industries.map((industry, i) => (
+                  <span key={industry} className="flex items-center gap-2">
+                    {i > 0 && <span className="text-white/20">|</span>}
+                    {industry}
+                  </span>
+                ))}
                 {startup.stage && (
                   <>
                     <span className="text-white/20">|</span>
@@ -137,7 +142,11 @@ export function StartupPageClient({ startup }: StartupPageClientProps) {
                 </div>
                 <div>
                   <dt className="text-sm text-white/45">Industry</dt>
-                  <dd className="mt-1 text-base text-white/90">{startup.industry}</dd>
+                  <dd className="mt-1 flex flex-wrap gap-2 text-base text-white/90">
+                    {startup.industries.map((industry) => (
+                      <span key={industry}>{industry}</span>
+                    ))}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-sm text-white/45">Team</dt>

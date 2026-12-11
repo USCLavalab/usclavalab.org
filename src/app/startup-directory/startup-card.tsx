@@ -31,9 +31,14 @@ export function StartupCard({ startup }: StartupCardProps) {
           <p className="mt-1 text-white/75">{startup.description}</p>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="hidden border border-white/10 px-2 py-1 text-xs tracking-wide text-white/75 uppercase md:inline">
-              {startup.industry}
-            </span>
+            {startup.industries.map((industry) => (
+              <span
+                key={industry}
+                className="hidden border border-white/10 px-2 py-1 text-xs tracking-wide text-white/75 uppercase md:inline"
+              >
+                {industry}
+              </span>
+            ))}
             {startup.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
